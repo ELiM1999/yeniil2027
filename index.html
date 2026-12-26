@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>4D Ailəsindən Müəlliməmizə Yeni İl Sürprizi ✨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold-light: #fef08a;
+      --gold-main: #f59e0b;
+      --gold-dark: #b45309;
+      --crimson-main: #991b1b;
+      --crimson-deep: #450a0a;
+      --pine-dark: #062419;
+      --midnight: #050b18;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, #0f2544 0%, #071124 55%, #030711 100%);
+      font-family: 'Montserrat', sans-serif;
+      color: #fff;
+    }
+
+    .font-serif-elegant {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Fullscreen Interactive Canvas */
+    #sceneCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      touch-action: none;
+    }
+
+    /* Ambient Warm Floor Glow */
+    .floor-glow {
+      position: fixed;
+      bottom: -8%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90vw;
+      max-width: 750px;
+      height: 28vh;
+      background: radial-gradient(ellipse at center, rgba(251, 191, 36, 0.22) 0%, rgba(16, 185, 129, 0.08) 45%, transparent 75%);
+      pointer-events: none;
+      z-index: 2;
+      filter: blur(18px);
+      transition: opacity 1s ease;
+    }
+
+    /* Glassmorphism UI Panels */
+    .glass-panel {
+      background: rgba(10, 20, 40, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(253, 224, 71, 0.28);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #fde047 0%, #f59e0b 50%, #d97706 100%);
+      color: #1f1200;
+      font-weight: 700;
+      box-shadow: 0 6px 24px rgba(245, 158, 11, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .gold-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 10px 30px rgba(245, 158, 11, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+      filter: brightness(1.05);
+    }
+
+    .gold-btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    /* Ornament Dock Items */
+    .ornament-slot {
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+
+    .ornament-slot.selected {
+      transform: translateY(-6px) scale(1.12);
+      border-color: #fde047;
+      background: rgba(253, 224, 71, 0.22);
+      box-shadow: 0 0 22px rgba(253, 224, 71, 0.55);
+    }
+
+    .ornament-slot.used {
+      opacity: 0.35;
+      transform: scale(0.88);
+      pointer-events: none;
+      filter: grayscale(0.6);
+    }
+
+    /* Pulse ring for interactive hints */
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(253, 224, 71, 0.6); }
+      50% { box-shadow: 0 0 0 12px rgba(253, 224, 71, 0); }
+    }
+
+    .pulse-gold {
+      animation: pulseGold 2s infinite;
+    }
+
+    /* Envelope & Letter 3D Realistic Styling */
+    .envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: radial-gradient(circle at center, rgba(5, 11, 24, 0.55) 0%, rgba(2, 6, 15, 0.88) 100%);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+    }
+
+    .envelope-overlay.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .envelope-stage {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      perspective: 1200px;
+      transform: translateY(40px) scale(0.92);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-overlay.visible .envelope-stage {
+      transform: translateY(0) scale(1);
+    }
+
+    .envelope-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.48 / 1;
+      background: linear-gradient(145deg, #881337 0%, #6b0f2b 55%, #4c0519 100%);
+      border-radius: 16px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(251, 191, 36, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+      border: 1.5px solid rgba(253, 224, 71, 0.45);
+      overflow: visible;
+      cursor: pointer;
+    }
+
+    /* Envelope Inner Pocket */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 15px;
+      overflow: hidden;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-pocket::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(159, 18, 57, 0.95) 0%, rgba(110, 12, 42, 0.98) 100%);
+      clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .envelope-pocket::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #580b22 0%, #831133 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      border-top: 1px solid rgba(253, 224, 71, 0.35);
+    }
+
+    /* Top Flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #9f1239 0%, #700d2a 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.35s;
+      z-index: 5;
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.45));
+    }
+
+    .envelope-box.opened .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Realistic Gold Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #fef08a 0%, #f59e0b 45%, #b45309 85%, #78350f 100%);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), inset 0 2px 4px rgba(255, 255, 255, 0.7), inset 0 -3px 6px rgba(120, 53, 15, 0.8);
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 3px double rgba(254, 240, 138, 0.85);
+      transition: transform 0.5s ease, opacity 0.45s ease;
+    }
+
+    .wax-seal:hover {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    .envelope-box.opened .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.35);
+      pointer-events: none;
+    }
+
+    /* Greeting Letter Card inside & expanded */
+    .letter-card {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: min(92vw, 490px);
+      max-height: 86vh;
+      overflow-y: auto;
+      transform: translate(-50%, -35%) scale(0.45);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 50;
+      background: linear-gradient(165deg, #fffdf7 0%, #fef7e6 55%, #faeccb 100%);
+      color: #291d12;
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85), 0 0 50px rgba(253, 224, 71, 0.35);
+      border: 2px solid #d97706;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+
+    .letter-card.revealed {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .letter-inner-border {
+      border: 1.5px solid rgba(217, 119, 6, 0.45);
+      border-radius: 14px;
+      padding: 24px 20px;
+      position: relative;
+      background-image: radial-gradient(rgba(217, 119, 6, 0.08) 1px, transparent 0);
+      background-size: 18px 18px;
+    }
+
+    @media (min-width: 640px) {
+      .letter-card {
+        padding: 36px 32px;
+      }
+      .letter-inner-border {
+        padding: 32px 28px;
+      }
+    }
+
+    /* Floating subtle animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Interactive Realistic Tree & Star-Snow Canvas -->
+  <canvas id="sceneCanvas"></canvas>
+  <div class="floor-glow" id="floorGlow"></div>
+
+  <!-- Top Header & Music Control -->
+  <header class="fixed top-0 left-0 right-0 z-20 px-4 pt-3 sm:pt-5 flex items-center justify-between max-w-4xl mx-auto pointer-events-none">
+    <div class="glass-panel rounded-full px-3.5 py-1.5 sm:px-4 sm:py-2 flex items-center gap-2 pointer-events-auto">
+      <span class="text-base sm:text-lg">🎄</span>
+      <span class="text-xs sm:text-sm font-semibold tracking-wide text-amber-200">4D Ailəsi • Yeni İl 2027</span>
+    </div>
+
+    <div class="flex items-center gap-2 pointer-events-auto">
+      <button id="musicToggleBtn" onclick="toggleMusic()" aria-label="Musiqini aç/bağla"
+        class="glass-panel rounded-full px-3.5 py-1.5 sm:px-4 sm:py-2 flex items-center gap-2 text-xs sm:text-sm font-medium text-amber-100 hover:border-amber-300 transition cursor-pointer">
+        <span id="musicIcon">🔇</span>
+        <span id="musicLabel" class="hidden sm:inline">Jingle Bells</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Step Progress & Instruction Banner -->
+  <div id="hudBanner" class="fixed top-14 sm:top-16 left-0 right-0 z-20 px-4 flex flex-col items-center pointer-events-none opacity-0 transition-opacity duration-500">
+    <div class="glass-panel rounded-2xl px-4 py-2.5 sm:px-6 sm:py-3 max-w-md w-full text-center pointer-events-auto">
+      <!-- Progress Dots -->
+      <div class="flex items-center justify-center gap-2 mb-1.5">
+        <span id="stepDot1" class="h-1.5 w-8 rounded-full bg-amber-400 transition-all duration-300"></span>
+        <span id="stepDot2" class="h-1.5 w-8 rounded-full bg-white/20 transition-all duration-300"></span>
+        <span id="stepDot3" class="h-1.5 w-8 rounded-full bg-white/20 transition-all duration-300"></span>
+        <span id="stepDot4" class="h-1.5 w-8 rounded-full bg-white/20 transition-all duration-300"></span>
+      </div>
+      <h2 id="stepTitle" class="text-sm sm:text-base font-bold text-amber-200">1. İşıqları yandıraq ✨</h2>
+      <p id="stepDesc" class="text-xs sm:text-sm text-slate-200/90 mt-0.5">Yolkanın işıqlarını yandırmaq üçün aşağıdakı düyməyə toxunun</p>
+    </div>
+  </div>
+
+  <!-- Welcome Modal Overlay -->
+  <div id="welcomeOverlay" class="fixed inset-0 z-30 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm transition-opacity duration-700">
+    <div class="glass-panel rounded-3xl p-6 sm:p-8 max-w-md w-full text-center border border-amber-300/40 shadow-2xl animate-float">
+      <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-amber-300/25 to-emerald-500/25 border border-amber-300/50 flex items-center justify-center text-3xl sm:text-4xl shadow-lg">
+        🎄
+      </div>
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-widest bg-amber-400/15 text-amber-300 border border-amber-400/30 mb-3">
+        4D Sinfindən Özəl Sürpriz
+      </span>
+      <h1 class="font-serif-elegant text-2xl sm:text-3xl font-bold text-white leading-snug mb-3">
+        Əziz Müəlliməmiz üçün Yeni İl Sürprizi ✨
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-200/90 leading-relaxed mb-6">
+        Gəlin 4D ailəsi ilə birlikdə Yeni il yolkamızı bəzəyək, işıqlarını yandıraq və sonda sizin üçün hazırladığımız ürək sözlərimizi oxuyaq.
+      </p>
+      <button onclick="startExperience()" class="gold-btn w-full py-3.5 px-6 rounded-2xl text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer">
+        <span>Sürprizə Başla</span>
+        <span>✨</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Bottom Interactive Action Dock -->
+  <div id="bottomDock" class="fixed bottom-4 sm:bottom-6 left-0 right-0 z-20 px-4 flex flex-col items-center pointer-events-none opacity-0 transition-all duration-500 translate-y-4">
+    
+    <!-- Stage 1 Controls: Turn on Lights -->
+    <div id="stage1Controls" class="pointer-events-auto">
+      <button onclick="activateLights()" class="gold-btn pulse-gold px-7 py-3.5 rounded-2xl text-sm sm:text-base flex items-center gap-2.5 cursor-pointer">
+        <span class="text-xl">💡</span>
+        <span>İşıqları Yandır</span>
+      </button>
+    </div>
+
+    <!-- Stage 2 Controls: Ornaments Tray -->
+    <div id="stage2Controls" class="hidden pointer-events-auto w-full max-w-lg">
+      <div class="glass-panel rounded-2xl p-3 sm:p-4">
+        <div class="flex items-center justify-between mb-2 px-1">
+          <span class="text-xs font-medium text-amber-200">Oyuncağı seçin və ya yolkanın üzərinə sürüşdürün:</span>
+          <span id="ornamentCounter" class="text-xs font-bold text-emerald-300 bg-emerald-950/60 px-2.5 py-0.5 rounded-full border border-emerald-400/30">0 / 6</span>
+        </div>
+        <div id="ornamentTray" class="grid grid-cols-6 gap-2 sm:gap-3">
+          <!-- Populated dynamically with SVG ornaments -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage 3 Controls: Golden Topper Star -->
+    <div id="stage3Controls" class="hidden pointer-events-auto">
+      <button onclick="placeTopperStar()" class="gold-btn pulse-gold px-7 py-3.5 rounded-2xl text-sm sm:text-base flex items-center gap-2.5 cursor-pointer">
+        <span class="text-xl">⭐</span>
+        <span>Zirvə Ulduzunu Tax</span>
+      </button>
+    </div>
+
+    <!-- Post-Finale View Tree Controls -->
+    <div id="viewTreeControls" class="hidden pointer-events-auto flex items-center gap-3">
+      <button onclick="reopenEnvelope()" class="gold-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2 cursor-pointer">
+        <span>💌</span>
+        <span>Məktubu Yenidən Oxu</span>
+      </button>
+      <button onclick="triggerFireworksBurst()" class="glass-panel px-4 py-2.5 rounded-xl text-xs sm:text-sm text-amber-200 hover:border-amber-300 transition cursor-pointer">
+        <span>🎆</span>
+        <span>Atəşfəşanlıq</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Stage 4 Finale: Wax-Sealed Envelope Overlay -->
+  <div id="envelopeOverlay" class="envelope-overlay">
+    <div class="envelope-stage flex flex-col items-center">
+      <p id="envelopeHint" class="text-amber-200 text-sm sm:text-base font-medium mb-4 text-center animate-bounce">
+        ✨ Məktubu açmaq üçün qızıl möhürə toxunun ✨
+      </p>
+
+      <div id="envelopeBox" class="envelope-box" onclick="openEnvelope()">
+        <div class="envelope-flap"></div>
+        <div class="envelope-pocket"></div>
+        
+        <!-- Envelope Front Label -->
+        <div class="absolute bottom-4 left-0 right-0 z-10 text-center pointer-events-none px-4">
+          <p class="font-serif-elegant italic text-amber-200/95 text-lg sm:text-xl tracking-wide drop-shadow">
+            Əziz Müəlliməmizə...
+          </p>
+          <p class="text-[11px] uppercase tracking-widest text-amber-300/75 mt-0.5">
+            Sevgi ilə, 4D ailəsi
+          </p>
+        </div>
+
+        <!-- Gold Wax Seal -->
+        <div class="wax-seal pulse-gold" title="Möhürü aç">
+          <span class="font-serif-elegant font-bold text-amber-950 text-lg leading-none">4D</span>
+          <span class="text-[10px] text-amber-950 font-bold">❤️</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Revealed Greeting Letter Card -->
+  <div id="letterCard" class="letter-card">
+    <div class="letter-inner-border text-center">
+      <!-- Top Decorative Header -->
+      <div class="flex items-center justify-center gap-2 text-amber-600 mb-3">
+        <span class="h-px w-10 bg-amber-500/50"></span>
+        <span class="text-xl">🎄✨🎄</span>
+        <span class="h-px w-10 bg-amber-500/50"></span>
+      </div>
+
+      <p class="text-xs uppercase tracking-[0.2em] text-amber-700 font-bold mb-4">
+        Yeni İl Təbriki
+      </p>
+
+      <!-- Exact Message from the User's Image -->
+      <blockquote class="font-serif-elegant text-xl sm:text-2xl font-bold text-stone-900 leading-relaxed sm:leading-relaxed my-4 px-1">
+        “Əziz müəlliməmiz, Yeni il sizə sevinc, sağlamlıq və sonsuz uğurlar gətirsin. Qoy hər gününüz xoşbəxtliklə, hər arzunuz gerçəklə dolsun! Sevgi ilə, 4D ailəsi. ❤️”
+      </blockquote>
+
+      <!-- Divider -->
+      <div class="flex items-center justify-center gap-2 my-5 text-red-600">
+        <span class="h-px w-12 bg-amber-600/30"></span>
+        <span class="text-base">❤️</span>
+        <span class="h-px w-12 bg-amber-600/30"></span>
+      </div>
+
+      <!-- Action Buttons inside Card -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 mt-4">
+        <button onclick="closeLetterToViewTree()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-md transition cursor-pointer">
+          🎄 Bəzədilmiş Yolkanı Gör
+        </button>
+        <button onclick="triggerFireworksBurst()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-900 border border-amber-600/40 text-xs sm:text-sm font-semibold transition cursor-pointer">
+          ✨ Ulduz Yağışı
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. WEB AUDIO API: FESTIVE "JINGLE BELLS" MUSIC BOX & SOUND EFFECTS
+     * ============================================================================
+     */
+    class FestiveAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.isPlaying = false;
+        this.timer = null;
+        this.noteIndex = 0;
+
+        // Jingle Bells Chorus & Verse in C Major (Frequency in Hz, duration in beats)
+        this.melody = [
+          // Jingle bells, jingle bells, jingle all the way
+          { f: 659.25, d: 0.5 }, { f: 659.25, d: 0.5 }, { f: 659.25, d: 1.0 },
+          { f: 659.25, d: 0.5 }, { f: 659.25, d: 0.5 }, { f: 659.25, d: 1.0 },
+          { f: 659.25, d: 0.5 }, { f: 783.99, d: 0.5 }, { f: 523.25, d: 0.75 }, { f: 587.33, d: 0.25 },
+          { f: 659.25, d: 2.0 },
+          // Oh what fun it is to ride
+          { f: 698.46, d: 0.5 }, { f: 698.46, d: 0.5 }, { f: 698.46, d: 0.75 }, { f: 698.46, d: 0.25 },
+          { f: 698.46, d: 0.5 }, { f: 659.25, d: 0.5 }, { f: 659.25, d: 0.5 }, { f: 659.25, d: 0.5 },
+          // In a one-horse open sleigh, hey!
+          { f: 659.25, d: 0.5 }, { f: 587.33, d: 0.5 }, { f: 587.33, d: 0.5 }, { f: 659.25, d: 0.5 },
+          { f: 587.33, d: 1.0 }, { f: 783.99, d: 1.0 },
+          // Repeat chorus ending
+          { f: 659.25, d: 0.5 }, { f: 659.25, d: 0.5 }, { f: 659.25, d: 1.0 },
+          { f: 659.25, d: 0.5 }, { f: 659.25, d: 0.5 }, { f: 659.25, d: 1.0 },
+          { f: 659.25, d: 0.5 }, { f: 783.99, d: 0.5 }, { f: 523.25, d: 0.75 }, { f: 587.33, d: 0.25 },
+          { f: 659.25, d: 2.0 },
+          { f: 698.46, d: 0.5 }, { f: 698.46, d: 0.5 }, { f: 698.46, d: 0.75 }, { f: 698.46, d: 0.25 },
+          { f: 698.46, d: 0.5 }, { f: 659.25, d: 0.5 }, { f: 659.25, d: 0.5 }, { f: 659.25, d: 0.5 },
+          { f: 783.99, d: 0.5 }, { f: 783.99, d: 0.5 }, { f: 698.46, d: 0.5 }, { f: 587.33, d: 0.5 },
+          { f: 523.25, d: 2.0 }
+        ];
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playMusicBoxNote(freq, durationSec) {
+        if (!this.ctx || !this.isPlaying) return;
+        const now = this.ctx.currentTime;
+
+        // Primary bell tone
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, now);
+
+        // Harmonic overtone for celesta / music-box realism
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        const overtoneGain = this.ctx.createGain();
+        overtoneGain.gain.setValueAtTime(0.06, now);
+        overtoneGain.gain.exponentialRampToValueAtTime(0.001, now + durationSec * 0.6);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.14, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + durationSec * 1.4);
+
+        osc1.connect(gain);
+        osc2.connect(overtoneGain);
+        overtoneGain.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + durationSec * 1.5);
+        osc2.stop(now + durationSec * 1.5);
+      }
+
+      start() {
+        this.init();
+        if (this.isPlaying) return;
+        this.isPlaying = true;
+        this.updateUI();
+        this.scheduleNext();
+      }
+
+      stop() {
+        this.isPlaying = false;
+        if (this.timer) clearTimeout(this.timer);
+        this.updateUI();
+      }
+
+      toggle() {
+        if (this.isPlaying) this.stop();
+        else this.start();
+      }
+
+      scheduleNext() {
+        if (!this.isPlaying) return;
+        const note = this.melody[this.noteIndex];
+        const beatDuration = 0.42; // Gentle, warm tempo
+        const durationSec = note.d * beatDuration;
+
+        this.playMusicBoxNote(note.f, durationSec);
+
+        this.noteIndex = (this.noteIndex + 1) % this.melody.length;
+        this.timer = setTimeout(() => this.scheduleNext(), durationSec * 1000);
+      }
+
+      playSparkleChime(baseFreq = 880) {
+        try {
+          this.init();
+          const now = this.ctx.currentTime;
+          const freqs = [baseFreq, baseFreq * 1.25, baseFreq * 1.5, baseFreq * 2];
+          freqs.forEach((f, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now + idx * 0.055);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.055);
+            gain.gain.linearRampToValueAtTime(0.11, now + idx * 0.055 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0005, now + idx * 0.055 + 0.55);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now + idx * 0.055);
+            osc.stop(now + idx * 0.055 + 0.6);
+          });
+        } catch (e) {
+          // Ignore audio errors if blocked
+        }
+      }
+
+      updateUI() {
+        const icon = document.getElementById('musicIcon');
+        if (icon) icon.textContent = this.isPlaying ? '🎵' : '🔇';
+      }
+    }
+
+    const audioEngine = new FestiveAudioEngine();
+
+    function toggleMusic() {
+      audioEngine.toggle();
+    }
+
+    /**
+     * ============================================================================
+     * 2. REALISTIC TREE, STAR-SNOWFALL, LIGHTS & ORNAMENT CANVAS ENGINE
+     * ============================================================================
+     */
+    const canvas = document.getElementById('sceneCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let width = 0;
+    let height = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    // Game State
+    const state = {
+      stage: 0, // 0: Welcome, 1: Lights, 2: Ornaments, 3: Star, 4: Envelope/Finale
+      lightsOn: false,
+      lightsIntensity: 0,
+      starPlaced: false,
+      starScale: 0,
+      starGlow: 0,
+      selectedOrnamentId: null,
+      draggingOrnament: null, // { item, x, y }
+      time: 0
+    };
+
+    // Ornaments catalog with realistic colors & designs
+    const ornamentCatalog = [
+      { id: 'red_bauble', name: 'Qırmızı Şar', color1: '#fca5a5', color2: '#dc2626', color3: '#7f1d1d', shape: 'bauble', placed: false },
+      { id: 'gold_bauble', name: 'Qızılı Şar', color1: '#fef08a', color2: '#f59e0b', color3: '#92400e', shape: 'bauble', placed: false },
+      { id: 'royal_bauble', name: 'Bənövşəyi Şar', color1: '#e9d5ff', color2: '#9333ea', color3: '#4c1d95', shape: 'bauble', placed: false },
+      { id: 'emerald_drop', name: 'Zümrüd Bəzək', color1: '#a7f3d0', color2: '#10b981', color3: '#064e3b', shape: 'drop', placed: false },
+      { id: 'snowflake_gold', name: 'Qar Dənəsi', color1: '#ffffff', color2: '#fde047', color3: '#d97706', shape: 'snowflake', placed: false },
+      { id: 'ruby_heart', name: 'Ürək Bəzək', color1: '#fbcfe8', color2: '#e11d48', color3: '#881337', shape: 'heart', placed: false }
+    ];
+
+    // Normalized anchor spots on the tree (nx: -1..1 relative to tree half-width, ny: 0..1 from top to bottom of foliage)
+    const treeSlots = [
+      { id: 0, nx: -0.22, ny: 0.28, ornament: null, swingAngle: 0, swingVel: 0 },
+      { id: 1, nx:  0.25, ny: 0.36, ornament: null, swingAngle: 0, swingVel: 0 },
+      { id: 2, nx: -0.36, ny: 0.52, ornament: null, swingAngle: 0, swingVel: 0 },
+      { id: 3, nx:  0.04, ny: 0.56, ornament: null, swingAngle: 0, swingVel: 0 },
+      { id: 4, nx:  0.40, ny: 0.68, ornament: null, swingAngle: 0, swingVel: 0 },
+      { id: 5, nx: -0.28, ny: 0.78, ornament: null, swingAngle: 0, swingVel: 0 }
+    ];
+
+    // Falling Star-Shaped Snowflakes ("göydən qar dənəcikləri ulduzlar formasında yağsın")
+    const starSnowflakes = [];
+    const SNOW_COUNT = 85;
+
+    // Sparkle bursts & fireworks particles
+    const particles = [];
+
+    // Pre-generated pine branch clusters for lush realistic evergreen texture
+    let branchTiers = [];
+    let fairyLights = [];
+
+    function resizeCanvas() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildTreeGeometry();
+    }
+
+    function getTreeBounds() {
+      const centerX = width * 0.5;
+      const topY = Math.max(125, height * 0.17);
+      const bottomY = Math.min(height - 135, height * 0.79);
+      const treeHeight = Math.max(240, bottomY - topY);
+      const maxHalfWidth = Math.min(width * 0.39, treeHeight * 0.44);
+      return { centerX, topY, bottomY, treeHeight, maxHalfWidth };
+    }
+
+    function buildTreeGeometry() {
+      branchTiers = [];
+      fairyLights = [];
+      const tiers = 9;
+
+      for (let t = 0; t < tiers; t++) {
+        const progress = t / (tiers - 1);
+        const yRatio = 0.06 + progress * 0.90;
+        const halfW = 0.16 + Math.pow(progress, 0.88) * 0.84;
+        const needles = [];
+        const needleCount = Math.floor(28 + progress * 46);
+
+        for (let i = 0; i < needleCount; i++) {
+          const u = (i / (needleCount - 1)) * 2 - 1; // -1 to 1
+          const droop = Math.abs(u) * 0.045 + Math.sin(i * 1.7) * 0.012;
+          const len = 0.065 + (1 - Math.abs(u) * 0.4) * 0.045;
+          const shade = (Math.sin(i * 3.1 + t) + 1) * 0.5; // 0..1
+          needles.push({ u, droop, len, shade });
+        }
+        branchTiers.push({ yRatio, halfW, needles });
+      }
+
+      // Generate sweeping spiral fairy lights across the tree
+      const lightColors = ['#fde047', '#fb7185', '#38bdf8', '#4ade80', '#f59e0b', '#e879f9'];
+      const strandCount = 5;
+      for (let s = 0; s < strandCount; s++) {
+        const startRatio = 0.14 + s * 0.17;
+        const endRatio = Math.min(0.95, startRatio + 0.16);
+        const bulbsInStrand = 11 + s * 3;
+        for (let b = 0; b <= bulbsInStrand; b++) {
+          const p = b / bulbsInStrand;
+          const ny = startRatio + (endRatio - startRatio) * p + Math.sin(p * Math.PI) * 0.035;
+          const maxSpan = 0.14 + Math.pow(ny, 0.9) * 0.80;
+          const nx = (-0.88 + p * 1.76) * maxSpan;
+          fairyLights.push({
+            nx,
+            ny,
+            color: lightColors[(b + s * 2) % lightColors.length],
+            phase: (b * 0.7) + s * 1.3,
+            size: 3.2 + (b % 2) * 1.1
+          });
+        }
+      }
+    }
+
+    function initStarSnow() {
+      starSnowflakes.length = 0;
+      for (let i = 0; i < SNOW_COUNT; i++) {
+        starSnowflakes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          size: 3.5 + Math.random() * 6.5,
+          speedY: 0.45 + Math.random() * 1.15,
+          speedX: (Math.random() - 0.5) * 0.4,
+          rotation: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.025,
+          alpha: 0.35 + Math.random() * 0.65,
+          isGolden: Math.random() < 0.32,
+          twinklePhase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    // Draw a crisp, glowing 5-pointed star (used for falling star-snowflakes & topper)
+    function drawStarShape(ctx, cx, cy, spikes, outerRadius, innerRadius, rotation) {
+      let rot = (Math.PI / 2) * 3 + rotation;
+      let x = cx;
+      let y = cy;
+      const step = Math.PI / spikes;
+
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(rot) * outerRadius, cy + Math.sin(rot) * outerRadius);
+      for (let i = 0; i < spikes; i++) {
+        x = cx + Math.cos(rot) * outerRadius;
+        y = cy + Math.sin(rot) * outerRadius;
+        ctx.lineTo(x, y);
+        rot += step;
+
+        x = cx + Math.cos(rot) * innerRadius;
+        y = cy + Math.sin(rot) * innerRadius;
+        ctx.lineTo(x, y);
+        rot += step;
+      }
+      ctx.closePath();
+    }
+
+    function spawnSparkleBurst(x, y, count = 26, palette = ['#fde047', '#ffffff', '#f59e0b', '#34d399']) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
+        const speed = 1.5 + Math.random() * 4.5;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.8,
+          life: 1,
+          decay: 0.014 + Math.random() * 0.015,
+          size: 3 + Math.random() * 4.5,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          isStar: Math.random() > 0.35
+        });
+      }
+    }
+
+    function triggerFireworksBurst() {
+      audioEngine.playSparkleChime(1046.5);
+      const colors = ['#fde047', '#fb7185', '#38bdf8', '#4ade80', '#f472b6', '#ffffff'];
+      for (let b = 0; b < 4; b++) {
+        setTimeout(() => {
+          const bx = width * (0.2 + Math.random() * 0.6);
+          const by = height * (0.15 + Math.random() * 0.35);
+          spawnSparkleBurst(bx, by, 38, colors);
+        }, b * 240);
+      }
+    }
+
+    // Draw individual ornament realistically (used on tree and while dragging)
+    function drawRealisticOrnament(ctx, x, y, radius, item, swingAngle = 0) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(swingAngle);
+
+      // Gold hanging thread & cap
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(0, -radius - 8);
+      ctx.lineTo(0, -radius + 1);
+      ctx.stroke();
+
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillRect(-3.5, -radius - 3, 7, 4);
+
+      if (item.shape === 'snowflake') {
+        // Shimmering crystal-gold snowflake ornament
+        ctx.shadowColor = '#fde047';
+        ctx.shadowBlur = 12;
+        ctx.strokeStyle = '#fef9c3';
+        ctx.lineWidth = 2.2;
+        for (let a = 0; a < 6; a++) {
+          const ang = (a * Math.PI) / 3;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(Math.cos(ang) * radius, Math.sin(ang) * radius);
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        ctx.arc(0, 0, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (item.shape === 'heart') {
+        // Glossy ruby glass heart
+        const s = radius * 0.068;
+        ctx.save();
+        ctx.scale(s, s);
+        ctx.beginPath();
+        ctx.moveTo(0, 6);
+        ctx.bezierCurveTo(0, -4, -15, -4, -15, 5);
+        ctx.bezierCurveTo(-15, 13, 0, 20, 0, 24);
+        ctx.bezierCurveTo(0, 20, 15, 13, 15, 5);
+        ctx.bezierCurveTo(15, -4, 0, -4, 0, 6);
+        const grad = ctx.createRadialGradient(-4, 4, 2, 0, 10, 18);
+        grad.addColorStop(0, item.color1);
+        grad.addColorStop(0.45, item.color2);
+        grad.addColorStop(1, item.color3);
+        ctx.fillStyle = grad;
+        ctx.shadowColor = 'rgba(0,0,0,0.45)';
+        ctx.shadowBlur = 8;
+        ctx.fill();
+        ctx.restore();
+      } else if (item.shape === 'drop') {
+        // Teardrop emerald glass finial
+        ctx.beginPath();
+        ctx.moveTo(0, -radius);
+        ctx.bezierCurveTo(radius * 1.1, -radius * 0.2, radius * 0.9, radius * 0.85, 0, radius * 1.25);
+        ctx.bezierCurveTo(-radius * 0.9, radius * 0.85, -radius * 1.1, -radius * 0.2, 0, -radius);
+        const grad = ctx.createRadialGradient(-radius * 0.3, -radius * 0.2, 2, 0, 0, radius * 1.3);
+        grad.addColorStop(0, item.color1);
+        grad.addColorStop(0.5, item.color2);
+        grad.addColorStop(1, item.color3);
+        ctx.fillStyle = grad;
+        ctx.shadowColor = 'rgba(0,0,0,0.45)';
+        ctx.shadowBlur = 8;
+        ctx.fill();
+      } else {
+        // Classic spherical glass bauble with specular highlight
+        const grad = ctx.createRadialGradient(-radius * 0.35, -radius * 0.35, radius * 0.1, 0, 0, radius);
+        grad.addColorStop(0, item.color1);
+        grad.addColorStop(0.48, item.color2);
+        grad.addColorStop(1, item.color3);
+
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.shadowColor = 'rgba(0,0,0,0.5)';
+        ctx.shadowBlur = 10;
+        ctx.fill();
+
+        // Specular glass shine
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+        ctx.beginPath();
+        ctx.ellipse(-radius * 0.34, -radius * 0.34, radius * 0.24, radius * 0.13, -Math.PI / 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
+    }
+
+    function renderScene() {
+      state.time += 0.016;
+      ctx.clearRect(0, 0, width, height);
+
+      // 1. Subtle Distant Aurora & Starry Sky Glow
+      const skyGlow = ctx.createRadialGradient(width * 0.5, height * 0.22, 10, width * 0.5, height * 0.35, width * 0.75);
+      skyGlow.addColorStop(0, 'rgba(30, 64, 120, 0.28)');
+      skyGlow.addColorStop(0.5, 'rgba(13, 35, 68, 0.12)');
+      skyGlow.addColorStop(1, 'rgba(3, 7, 17, 0)');
+      ctx.fillStyle = skyGlow;
+      ctx.fillRect(0, 0, width, height);
+
+      // 2. Falling Star-Shaped Snowflakes (Background Layer)
+      starSnowflakes.forEach((flake) => {
+        flake.y += flake.speedY;
+        flake.x += flake.speedX + Math.sin(state.time * 0.9 + flake.twinklePhase) * 0.28;
+        flake.rotation += flake.rotSpeed;
+
+        if (flake.y > height + 15) {
+          flake.y = -15;
+          flake.x = Math.random() * width;
+        }
+        if (flake.x > width + 15) flake.x = -15;
+        if (flake.x < -15) flake.x = width + 15;
+
+        const twinkle = 0.65 + 0.35 * Math.sin(state.time * 2.5 + flake.twinklePhase);
+        ctx.save();
+        ctx.globalAlpha = flake.alpha * twinkle;
+        drawStarShape(ctx, flake.x, flake.y, 5, flake.size, flake.size * 0.42, flake.rotation);
+        if (flake.isGolden) {
+          ctx.fillStyle = '#fef08a';
+          ctx.shadowColor = '#f59e0b';
+          ctx.shadowBlur = 10;
+        } else {
+          ctx.fillStyle = '#e0f2fe';
+          ctx.shadowColor = '#bae6fd';
+          ctx.shadowBlur = 7;
+        }
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // 3. Draw Realistic Evergreen New Year Tree
+      const { centerX, topY, bottomY, treeHeight, maxHalfWidth } = getTreeBounds();
+
+      // Smoothly animate light intensity & star glow
+      if (state.lightsOn && state.lightsIntensity < 1) {
+        state.lightsIntensity = Math.min(1, state.lightsIntensity + 0.025);
+      }
+      if (state.starPlaced && state.starScale < 1) {
+        state.starScale = Math.min(1, state.starScale + 0.04);
+      }
+
+      // Soft ambient tree aura when lit
+      if (state.lightsIntensity > 0) {
+        const aura = ctx.createRadialGradient(centerX, topY + treeHeight * 0.52, 20, centerX, topY + treeHeight * 0.52, maxHalfWidth * 1.45);
+        aura.addColorStop(0, `rgba(253, 224, 71, ${0.18 * state.lightsIntensity})`);
+        aura.addColorStop(0.55, `rgba(16, 185, 129, ${0.10 * state.lightsIntensity})`);
+        aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = aura;
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      // Wooden Trunk & Decorative Gold-Crimson Tree Stand
+      const trunkW = maxHalfWidth * 0.18;
+      const trunkH = treeHeight * 0.11;
+      const trunkGrad = ctx.createLinearGradient(centerX - trunkW, bottomY, centerX + trunkW, bottomY);
+      trunkGrad.addColorStop(0, '#271307');
+      trunkGrad.addColorStop(0.45, '#4a2511');
+      trunkGrad.addColorStop(1, '#1c0d04');
+      ctx.fillStyle = trunkGrad;
+      ctx.fillRect(centerX - trunkW * 0.5, bottomY - 4, trunkW, trunkH);
+
+      // Luxury Festive Pot / Base
+      const potTopW = maxHalfWidth * 0.34;
+      const potBotW = maxHalfWidth * 0.26;
+      const potY = bottomY + trunkH * 0.45;
+      const potH = trunkH * 0.85;
+      ctx.beginPath();
+      ctx.moveTo(centerX - potTopW * 0.5, potY);
+      ctx.lineTo(centerX + potTopW * 0.5, potY);
+      ctx.lineTo(centerX + potBotW * 0.5, potY + potH);
+      ctx.lineTo(centerX - potBotW * 0.5, potY + potH);
+      ctx.closePath();
+      const potGrad = ctx.createLinearGradient(centerX - potTopW * 0.5, potY, centerX + potTopW * 0.5, potY);
+      potGrad.addColorStop(0, '#7f1d1d');
+      potGrad.addColorStop(0.5, '#b91c1c');
+      potGrad.addColorStop(1, '#450a0a');
+      ctx.fillStyle = potGrad;
+      ctx.fill();
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Core Evergreen Silhouette Shadow Base (gives deep volumetric density)
+      ctx.beginPath();
+      ctx.moveTo(centerX, topY);
+      ctx.lineTo(centerX + maxHalfWidth * 0.96, bottomY);
+      ctx.lineTo(centerX - maxHalfWidth * 0.96, bottomY);
+      ctx.closePath();
+      const coreGrad = ctx.createLinearGradient(centerX, topY, centerX, bottomY);
+      coreGrad.addColorStop(0, '#093322');
+      coreGrad.addColorStop(0.5, '#052216');
+      coreGrad.addColorStop(1, '#02140d');
+      ctx.fillStyle = coreGrad;
+      ctx.fill();
+
+      // Layered Realistic Pine Boughs & Needles (from bottom to top for realistic overlap)
+      for (let t = branchTiers.length - 1; t >= 0; t--) {
+        const tier = branchTiers[t];
+        const tierY = topY + tier.yRatio * treeHeight;
+        const tierHalfW = tier.halfW * maxHalfWidth;
+
+        // Tier shadow underneath
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(centerX, tierY - treeHeight * 0.12);
+        ctx.quadraticCurveTo(centerX + tierHalfW * 0.55, tierY - treeHeight * 0.02, centerX + tierHalfW, tierY + 12);
+        ctx.quadraticCurveTo(centerX, tierY + 22, centerX - tierHalfW, tierY + 12);
+        ctx.quadraticCurveTo(centerX - tierHalfW * 0.55, tierY - treeHeight * 0.02, centerX, tierY - treeHeight * 0.12);
+        const boughGrad = ctx.createLinearGradient(centerX - tierHalfW, tierY, centerX + tierHalfW, tierY + 16);
+        boughGrad.addColorStop(0, '#062c1d');
+        boughGrad.addColorStop(0.35, '#0f5137');
+        boughGrad.addColorStop(0.65, '#0b422c');
+        boughGrad.addColorStop(1, '#042216');
+        ctx.fillStyle = boughGrad;
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+        ctx.shadowBlur = 12;
+        ctx.shadowOffsetY = 6;
+        ctx.fill();
+        ctx.restore();
+
+        // Individual Pine Needle Fronds along the tier edge
+        tier.needles.forEach((n) => {
+          const bx = centerX + n.u * tierHalfW * 0.94;
+          const by = tierY + n.droop * treeHeight * 0.45;
+          const angle = Math.PI * 0.5 + n.u * 0.65 + Math.sin(state.time * 1.4 + n.u * 4) * 0.025;
+          const needleLen = n.len * treeHeight * 0.42;
+
+          ctx.strokeStyle = n.shade > 0.5 ? '#15803d' : '#065f46';
+          if (state.lightsIntensity > 0 && n.shade > 0.72) {
+            ctx.strokeStyle = '#22c55e';
+          }
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(bx, by - 6);
+          ctx.lineTo(bx + Math.cos(angle) * needleLen, by + Math.sin(angle) * needleLen);
+          ctx.stroke();
+        });
+      }
+
+      // 4. Golden Garland Ribbon Wrapping Around the Tree
+      ctx.save();
+      ctx.beginPath();
+      const ribbonWaves = 4;
+      for (let w = 0; w < ribbonWaves; w++) {
+        const y1 = topY + (0.16 + w * 0.19) * treeHeight;
+        const y2 = topY + (0.28 + w * 0.19) * treeHeight;
+        const hw1 = (0.16 + (0.16 + w * 0.19) * 0.78) * maxHalfWidth;
+        const hw2 = (0.16 + (0.28 + w * 0.19) * 0.78) * maxHalfWidth;
+        ctx.moveTo(centerX - hw1 * 0.85, y1);
+        ctx.quadraticCurveTo(centerX, (y1 + y2) * 0.55, centerX + hw2 * 0.88, y2);
+      }
+      ctx.strokeStyle = state.lightsIntensity > 0 ? 'rgba(253, 224, 71, 0.75)' : 'rgba(217, 119, 6, 0.35)';
+      ctx.lineWidth = 2.6;
+      ctx.setLineDash([6, 4]);
+      ctx.stroke();
+      ctx.restore();
+
+      // 5. Fairy Lights (Twinkling Bulbs)
+      fairyLights.forEach((bulb) => {
+        const bx = centerX + bulb.nx * maxHalfWidth;
+        const by = topY + bulb.ny * treeHeight;
+
+        ctx.save();
+        if (state.lightsIntensity > 0) {
+          const pulse = 0.68 + 0.32 * Math.sin(state.time * 4.2 + bulb.phase);
+          ctx.globalAlpha = state.lightsIntensity * pulse;
+          ctx.shadowColor = bulb.color;
+          ctx.shadowBlur = 16 * pulse;
+          ctx.fillStyle = bulb.color;
+          ctx.beginPath();
+          ctx.arc(bx, by, bulb.size * (0.9 + pulse * 0.25), 0, Math.PI * 2);
+          ctx.fill();
+
+          // Bright white filament core
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(bx, by, bulb.size * 0.4, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Unlit glass bulb
+          ctx.fillStyle = 'rgba(203, 213, 225, 0.28)';
+          ctx.beginPath();
+          ctx.arc(bx, by, bulb.size * 0.75, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+
+      // 6. Ornament Target Guides (during Stage 2) & Hung Ornaments
+      const ornamentRadius = Math.max(13, Math.min(19, maxHalfWidth * 0.115));
+
+      treeSlots.forEach((slot) => {
+        const sx = centerX + slot.nx * maxHalfWidth;
+        const sy = topY + slot.ny * treeHeight;
+
+        if (slot.ornament) {
+          // Realistic pendulum damping physics
+          slot.swingVel += -0.04 * slot.swingAngle;
+          slot.swingVel *= 0.94;
+          slot.swingAngle += slot.swingVel;
+
+          drawRealisticOrnament(ctx, sx, sy, ornamentRadius, slot.ornament, slot.swingAngle);
+        } else if (state.stage === 2) {
+          // Glowing target ring so user knows where to tap or drop
+          const ringPulse = 0.55 + 0.45 * Math.sin(state.time * 4 + slot.id);
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(sx, sy, ornamentRadius * 0.95, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(253, 224, 71, ${0.45 + ringPulse * 0.45})`;
+          ctx.lineWidth = 2;
+          ctx.setLineDash([4, 4]);
+          ctx.stroke();
+
+          ctx.fillStyle = `rgba(253, 224, 71, ${0.12 + ringPulse * 0.12})`;
+          ctx.fill();
+          ctx.restore();
+        }
+      });
+
+      // 7. Radiant 3D Golden Topper Star
+      const starX = centerX;
+      const starY = topY - 12;
+      const baseStarR = Math.max(24, Math.min(34, maxHalfWidth * 0.21));
+
+      if (state.starPlaced) {
+        const s = state.starScale;
+        const shimmer = 0.88 + 0.12 * Math.sin(state.time * 3.5);
+        ctx.save();
+        ctx.translate(starX, starY);
+        ctx.scale(s, s);
+
+        // Radiant light rays behind star
+        const rayGrad = ctx.createRadialGradient(0, 0, 4, 0, 0, baseStarR * 2.8);
+        rayGrad.addColorStop(0, 'rgba(254, 240, 138, 0.85)');
+        rayGrad.addColorStop(0.4, 'rgba(245, 158, 11, 0.32)');
+        rayGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
+        ctx.fillStyle = rayGrad;
+        ctx.beginPath();
+        ctx.arc(0, 0, baseStarR * 2.8 * shimmer, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Main 5-point Golden Star
+        drawStarShape(ctx, 0, 0, 5, baseStarR, baseStarR * 0.45, Math.sin(state.time * 1.5) * 0.06);
+        const starGrad = ctx.createLinearGradient(-baseStarR, -baseStarR, baseStarR, baseStarR);
+        starGrad.addColorStop(0, '#fef9c3');
+        starGrad.addColorStop(0.5, '#facc15');
+        starGrad.addColorStop(1, '#d97706');
+        ctx.fillStyle = starGrad;
+        ctx.shadowColor = '#fde047';
+        ctx.shadowBlur = 24;
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        ctx.restore();
+      } else if (state.stage === 3) {
+        // Subtle pulsing outline at tree apex
+        const p = 0.5 + 0.5 * Math.sin(state.time * 4.5);
+        ctx.save();
+        drawStarShape(ctx, starX, starY, 5, baseStarR * 0.9, baseStarR * 0.4, 0);
+        ctx.strokeStyle = `rgba(253, 224, 71, ${0.4 + p * 0.5})`;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 4]);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 8. Currently Dragged Ornament Preview
+      if (state.draggingOrnament) {
+        drawRealisticOrnament(
+          ctx,
+          state.draggingOrnament.x,
+          state.draggingOrnament.y,
+          ornamentRadius * 1.15,
+          state.draggingOrnament.item,
+          0
+        );
+      }
+
+      // 9. Sparkle & Firework Particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const pt = particles[i];
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.vy += 0.045; // Gentle gravity
+        pt.vx *= 0.98;
+        pt.life -= pt.decay;
+
+        if (pt.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = pt.life;
+        ctx.fillStyle = pt.color;
+        ctx.shadowColor = pt.color;
+        ctx.shadowBlur = 8;
+        if (pt.isStar) {
+          drawStarShape(ctx, pt.x, pt.y, 5, pt.size, pt.size * 0.42, pt.life * 4);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.size * 0.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      requestAnimationFrame(renderScene);
+    }
+
+    /**
+     * ============================================================================
+     * 3. GAMEPLAY FLOW & INTERACTIONS (TAP + DRAG-AND-DROP SUPPORT)
+     * ============================================================================
+     */
+    function startExperience() {
+      audioEngine.start();
+      audioEngine.playSparkleChime(659.25);
+
+      const welcome = document.getElementById('welcomeOverlay');
+      welcome.style.opacity = '0';
+      setTimeout(() => welcome.classList.add('hidden'), 650);
+
+      state.stage = 1;
+      document.getElementById('hudBanner').style.opacity = '1';
+      const dock = document.getElementById('bottomDock');
+      dock.style.opacity = '1';
+      dock.style.transform = 'translateY(0)';
+    }
+
+    function activateLights() {
+      if (state.lightsOn) return;
+      state.lightsOn = true;
+      audioEngine.playSparkleChime(783.99);
+
+      const { centerX, topY, treeHeight } = getTreeBounds();
+      spawnSparkleBurst(centerX, topY + treeHeight * 0.45, 34);
+
+      // Move to Stage 2: Ornaments
+      state.stage = 2;
+      updateHUD(
+        2,
+        '2. Yolkanı oyuncaqlarla bəzəyək 🎄',
+        'Aşağıdan oyuncağı seçib yolkanın üzərinə toxunun və ya sürüşdürün'
+      );
+
+      document.getElementById('stage1Controls').classList.add('hidden');
+      document.getElementById('stage2Controls').classList.remove('hidden');
+      renderOrnamentTray();
+
+      // Auto-select first ornament for effortless one-tap mobile play
+      selectOrnament(ornamentCatalog[0].id);
+    }
+
+    function getOrnamentSVG(item) {
+      if (item.shape === 'snowflake') {
+        return `<svg viewBox="0 0 40 40" class="w-8 h-8 mx-auto drop-shadow">
+          <g stroke="#fde047" stroke-width="2.5" stroke-linecap="round">
+            <line x1="20" y1="5" x2="20" y2="35"/><line x1="7" y1="12.5" x2="33" y2="27.5"/><line x1="33" y1="12.5" x2="7" y2="27.5"/>
+          </g>
+          <circle cx="20" cy="20" r="3.5" fill="#fff"/>
+        </svg>`;
+      }
+      if (item.shape === 'heart') {
+        return `<svg viewBox="0 0 40 40" class="w-8 h-8 mx-auto drop-shadow">
+          <rect x="17" y="3" width="6" height="4" rx="1" fill="#fbbf24"/>
+          <path d="M20 34 C20 34 6 24 6 15 C6 10 10 7 14.5 7 C17.2 7 19.2 8.5 20 10.5 C20.8 8.5 22.8 7 25.5 7 C30 7 34 10 34 15 C34 24 20 34 20 34 Z" fill="${item.color2}"/>
+        </svg>`;
+      }
+      if (item.shape === 'drop') {
+        return `<svg viewBox="0 0 40 40" class="w-8 h-8 mx-auto drop-shadow">
+          <rect x="17" y="3" width="6" height="4" rx="1" fill="#fbbf24"/>
+          <path d="M20 7 C29 16 28 28 20 36 C12 28 11 16 20 7 Z" fill="${item.color2}"/>
+          <ellipse cx="16" cy="18" rx="2" ry="4" fill="rgba(255,255,255,0.45)"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 40 40" class="w-8 h-8 mx-auto drop-shadow">
+        <rect x="17" y="3" width="6" height="4" rx="1" fill="#fbbf24"/>
+        <circle cx="20" cy="21" r="13" fill="${item.color2}"/>
+        <circle cx="15.5" cy="16.5" r="3.2" fill="rgba(255,255,255,0.55)"/>
+      </svg>`;
+    }
+
+    function renderOrnamentTray() {
+      const tray = document.getElementById('ornamentTray');
+      tray.innerHTML = '';
+
+      ornamentCatalog.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `orn-btn-${item.id}`;
+        btn.className = `ornament-slot rounded-xl p-1.5 sm:p-2 border border-white/15 bg-white/5 flex flex-col items-center justify-center cursor-pointer ${
+          item.placed ? 'used' : ''
+        } ${state.selectedOrnamentId === item.id ? 'selected' : ''}`;
+        btn.innerHTML = getOrnamentSVG(item);
+
+        // Click to select
+        btn.addEventListener('click', () => selectOrnament(item.id));
+
+        // Pointer down to allow dragging directly from tray onto tree
+        btn.addEventListener('pointerdown', (e) => {
+          if (item.placed) return;
+          selectOrnament(item.id);
+          state.draggingOrnament = { item, x: e.clientX, y: e.clientY };
+        });
+
+        tray.appendChild(btn);
+      });
+    }
+
+    function selectOrnament(id) {
+      const item = ornamentCatalog.find((o) => o.id === id);
+      if (!item || item.placed) return;
+      state.selectedOrnamentId = id;
+      renderOrnamentTray();
+    }
+
+    function hangOrnamentInSlot(slot, item) {
+      if (!slot || slot.ornament || !item || item.placed) return;
+
+      slot.ornament = item;
+      slot.swingAngle = (Math.random() > 0.5 ? 1 : -1) * 0.35;
+      item.placed = true;
+
+      const { centerX, topY, treeHeight, maxHalfWidth } = getTreeBounds();
+      const sx = centerX + slot.nx * maxHalfWidth;
+      const sy = topY + slot.ny * treeHeight;
+
+      audioEngine.playSparkleChime(880 + slot.id * 65);
+      spawnSparkleBurst(sx, sy, 22);
+
+      const placedCount = ornamentCatalog.filter((o) => o.placed).length;
+      document.getElementById('ornamentCounter').textContent = `${placedCount} / ${ornamentCatalog.length}`;
+
+      // Select next available ornament automatically
+      const nextAvailable = ornamentCatalog.find((o) => !o.placed);
+      state.selectedOrnamentId = nextAvailable ? nextAvailable.id : null;
+      renderOrnamentTray();
+
+      // If all ornaments are hung, advance to Stage 3: Topper Star
+      if (placedCount === ornamentCatalog.length) {
+        setTimeout(() => {
+          state.stage = 3;
+          updateHUD(
+            3,
+            '3. Zirvə ulduzunu taxaq ⭐',
+            'Yolkanın zirvəsinə qızıl ulduzu taxmaq üçün düyməyə toxunun'
+          );
+          document.getElementById('stage2Controls').classList.add('hidden');
+          document.getElementById('stage3Controls').classList.remove('hidden');
+        }, 550);
+      }
+    }
+
+    // Canvas Tap & Drag-and-Drop Handlers
+    canvas.addEventListener('pointerdown', (e) => {
+      const x = e.clientX;
+      const y = e.clientY;
+      const { centerX, topY, treeHeight, maxHalfWidth } = getTreeBounds();
+
+      // Stage 1: Clicking tree also turns on lights
+      if (state.stage === 1) {
+        if (Math.abs(x - centerX) < maxHalfWidth && y > topY && y < topY + treeHeight) {
+          activateLights();
+        }
+        return;
+      }
+
+      // Stage 2: Place selected ornament on nearest empty slot or anywhere on tree
+      if (state.stage === 2 && state.selectedOrnamentId) {
+        const item = ornamentCatalog.find((o) => o.id === state.selectedOrnamentId);
+        if (!item) return;
+
+        // Find nearest empty slot
+        let nearestSlot = null;
+        let minDist = Infinity;
+        treeSlots.forEach((slot) => {
+          if (slot.ornament) return;
+          const sx = centerX + slot.nx * maxHalfWidth;
+          const sy = topY + slot.ny * treeHeight;
+          const dist = Math.hypot(x - sx, y - sy);
+          if (dist < minDist) {
+            minDist = dist;
+            nearestSlot = slot;
+          }
+        });
+
+        // Generous hit area across the tree so mobile taps always succeed smoothly
+        const onTree = Math.abs(x - centerX) < maxHalfWidth * 1.15 && y > topY - 20 && y < topY + treeHeight + 30;
+        if (nearestSlot && (minDist < 95 || onTree)) {
+          hangOrnamentInSlot(nearestSlot, item);
+        }
+        return;
+      }
+
+      // Stage 3: Tapping top of tree places the star
+      if (state.stage === 3) {
+        if (Math.hypot(x - centerX, y - topY) < 110) {
+          placeTopperStar();
+        }
+      }
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (state.draggingOrnament) {
+        state.draggingOrnament.x = e.clientX;
+        state.draggingOrnament.y = e.clientY;
+      }
+    });
+
+    window.addEventListener('pointerup', (e) => {
+      if (!state.draggingOrnament) return;
+      const { item, x, y } = state.draggingOrnament;
+      state.draggingOrnament = null;
+
+      if (state.stage !== 2 || item.placed) return;
+      const { centerX, topY, treeHeight, maxHalfWidth } = getTreeBounds();
+
+      let nearestSlot = null;
+      let minDist = Infinity;
+      treeSlots.forEach((slot) => {
+        if (slot.ornament) return;
+        const sx = centerX + slot.nx * maxHalfWidth;
+        const sy = topY + slot.ny * treeHeight;
+        const dist = Math.hypot(x - sx, y - sy);
+        if (dist < minDist) {
+          minDist = dist;
+          nearestSlot = slot;
+        }
+      });
+
+      const onTree = Math.abs(x - centerX) < maxHalfWidth * 1.15 && y > topY - 20 && y < topY + treeHeight + 30;
+      if (nearestSlot && (minDist < 105 || onTree)) {
+        hangOrnamentInSlot(nearestSlot, item);
+      }
+    });
+
+    function placeTopperStar() {
+      if (state.starPlaced) return;
+      state.starPlaced = true;
+      state.stage = 4;
+
+      const { centerX, topY } = getTreeBounds();
+      audioEngine.playSparkleChime(1046.5);
+      spawnSparkleBurst(centerX, topY - 12, 48, ['#fef08a', '#ffffff', '#f59e0b', '#fb7185']);
+
+      updateHUD(
+        4,
+        '4. Möhtəşəm! Yolka hazırdır 🎉',
+        '4D ailəsinin sizə özəl Yeni il məktubu gəlir...'
+      );
+      document.getElementById('stage3Controls').classList.add('hidden');
+
+      // Reveal the wax-sealed envelope after admiring the lit tree for 1.6s
+      setTimeout(() => {
+        document.getElementById('envelopeOverlay').classList.add('visible');
+        triggerFireworksBurst();
+      }, 1650);
+    }
+
+    /**
+     * ============================================================================
+     * 4. ENVELOPE BREAKING & FINAL GREETING LETTER REVEAL
+     * ============================================================================
+     */
+    let envelopeOpened = false;
+
+    function openEnvelope() {
+      if (envelopeOpened) return;
+      envelopeOpened = true;
+
+      audioEngine.playSparkleChime(1174.66);
+      const box = document.getElementById('envelopeBox');
+      const hint = document.getElementById('envelopeHint');
+      box.classList.add('opened');
+      hint.style.opacity = '0';
+
+      spawnSparkleBurst(width * 0.5, height * 0.5, 45);
+
+      setTimeout(() => {
+        document.getElementById('letterCard').classList.add('revealed');
+        triggerFireworksBurst();
+      }, 650);
+    }
+
+    function closeLetterToViewTree() {
+      document.getElementById('letterCard').classList.remove('revealed');
+      document.getElementById('envelopeOverlay').classList.remove('visible');
+      document.getElementById('hudBanner').style.opacity = '0';
+      document.getElementById('viewTreeControls').classList.remove('hidden');
+    }
+
+    function reopenEnvelope() {
+      document.getElementById('envelopeOverlay').classList.add('visible');
+      setTimeout(() => {
+        document.getElementById('letterCard').classList.add('revealed');
+      }, 250);
+    }
+
+    function updateHUD(stepNum, title, desc) {
+      document.getElementById('stepTitle').textContent = title;
+      document.getElementById('stepDesc').textContent = desc;
+      for (let i = 1; i <= 4; i++) {
+        const dot = document.getElementById(`stepDot${i}`);
+        if (i <= stepNum) {
+          dot.classList.remove('bg-white/20');
+          dot.classList.add('bg-amber-400');
+        } else {
+          dot.classList.remove('bg-amber-400');
+          dot.classList.add('bg-white/20');
+        }
+      }
+    }
+
+    // Initialize everything cleanly on window load
+    window.addEventListener('resize', resizeCanvas);
+    window.onload = function () {
+      resizeCanvas();
+      initStarSnow();
+      renderScene();
+    };
+  </script>
+</body>
+</html>
